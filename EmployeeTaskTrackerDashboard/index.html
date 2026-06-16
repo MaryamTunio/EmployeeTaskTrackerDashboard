@@ -1,0 +1,92 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Task Tracker</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-100">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md p-4 flex flex-wrap items-center justify-between gap-3">
+<!-- <h1 class="text-xl font-bold text-slate-600">Employee Task Tracker</h1> -->
+<h1 class="text-3xl font-bold text-gray-600">Employee Task Tracker</h1>
+<div class="flex flex-wrap gap-2 items-center">
+
+    <select id="filterAssignee" class="border p-2 rounded">
+      <option value="All">All Assignees</option>
+    </select>
+
+    <select id="filterPriority" class="border p-2 rounded">
+      <option value="All">All Priorities</option>
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+
+    <button onclick="resetFilters()" class="bg-gray-200 px-3 py-2 rounded">
+      Reset
+    </button>
+
+    <button onclick="openModal()" class="bg-blue-600 text-white px-4 py-2 rounded">
+      + Add Task
+    </button>
+
+  </div>
+</header>
+
+<!-- BOARD -->
+<main class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+
+  <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>To Do</h2>
+    <div id="todo" class="task-list"></div>
+  </div>
+
+  <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>In Progress</h2>
+    <div id="progress" class="task-list"></div>
+  </div>
+
+  <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>Completed</h2>
+    <div id="done" class="task-list"></div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 class="text-lg font-bold mb-3">Add New Task</h2>
+
+    <input id="title" placeholder="Task Title" class="input">
+    
+    <input id="assignee" placeholder="Assignee" class="input">
+
+    <select id="priority" class="input">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <input id="due" type="date" class="input">
+
+    <button onclick="addTask()" class="bg-blue-600 text-white w-full py-2 rounded mt-2">
+      Save Task
+    </button>
+
+    <button onclick="closeModal()" class="w-full mt-2 text-gray-500">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+/* style.css */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+
+column {
+  background: rgb(241, 241, 247);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.column h2 {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #334155;
+
+}
+
+.task-list {
+  min-height: 300px;
+}
+
+.task {
+  background: #e2edf8;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: grab;
+  border-left: 5px solid #bfcce0;
+}
+
+.task.high { border-color: #ef4444; }
+.task.medium { border-color: #f59e0b; }
+.task.low { border-color: #22c55e; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  background: white;
+
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+}
+
+.input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
